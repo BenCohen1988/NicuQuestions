@@ -2,3 +2,6 @@ node_modules/
 coverage/
 .env
 .DS_Store
+
+# Local private files of the project (owner only); never committed
+/Secrets/
