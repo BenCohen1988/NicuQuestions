@@ -6,7 +6,7 @@
 #
 # Byte-identical in the auto-format skill (scripts/formatters.sh) and in every
 # repo, at .claude/scripts/formatters.sh, beside format.sh. A bump moves the
-# pins below (vm/formatter_bump.py, weekly), then both files are copied over.
+# pins below (fleet/formatter_bump.py, weekly), then both files are copied over.
 # The env vars override a pin, for tests.
 #
 # A pinned tool is never installed with brew, which cannot pin: it is
