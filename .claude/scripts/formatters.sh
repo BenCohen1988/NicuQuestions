@@ -77,7 +77,9 @@ install_cmd_for() {
 # --- Fetchers: each unpacks one release into $2/payload (curl; python3's
 # zipfile because unzip is missing on the Oracle VM runner) ---
 
-download() { curl -fsSL --connect-timeout 15 --speed-limit 1024 --speed-time 30 -o "$2" "$1"; }
+# A release download that fails once (GitHub answered 618 to a macOS runner on
+# 1/12/2026) is tried three more times before the install gives up.
+download() { curl -fsSL --connect-timeout 15 --speed-limit 1024 --speed-time 30 --retry 3 --retry-all-errors --retry-delay 2 -o "$2" "$1"; }
 
 # What uname reports; each release spells its own OS and CPU names.
 cpu_is_arm() {
